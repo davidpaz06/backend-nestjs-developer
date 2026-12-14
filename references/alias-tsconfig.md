@@ -14,17 +14,19 @@ Every project this skill scaffolds configures the `@` alias to `./src` — no `.
 }
 ```
 
-If the build/run setup needs runtime path resolution (e.g. `ts-node`, `tsc` output without a bundler that resolves `paths` itself), also register the resolver, for example with `tsconfig-paths`:
+`tsc` checks `paths` but doesn't rewrite them: the compiled code still says `require('@/...')` and Node fails with `Cannot find module`. Rewrite them after compiling with `tsc-alias` (`pnpm add -D tsc-alias`):
 
 ```json
 // package.json (excerpt)
 {
   "scripts": {
-    "start:dev": "nest start --watch",
-    "start:prod": "node -r tsconfig-paths/register dist/main.js"
+    "build": "nest build && tsc-alias -p tsconfig.build.json",
+    "start:prod": "node dist/main.js"
   }
 }
 ```
+
+`tsconfig-paths/register` alone is not enough for `dist/`: it resolves `@/*` to `src/`, where only the `.ts` files are. Keep it for running the sources directly (`ts-node`, tests).
 
 Import style throughout the project:
 

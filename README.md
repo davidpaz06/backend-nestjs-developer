@@ -5,8 +5,10 @@ Skill for NestJS + PostgreSQL backend projects using tactical Domain-Driven Desi
 ## What it covers
 
 - Simple and full DDD project structures with bounded contexts and four layers: `domain/`, `application/`, `infrastructure/`, and `presentation/`.
-- NestJS bootstrap conventions: `/api/v1` prefix, Helmet, CORS, validation, response formatting, exception formatting, and throttling.
-- PostgreSQL access through `resonance-components/datahandler`, with shared database configuration and repository/query boundaries.
+- NestJS bootstrap conventions: `/api/v1` prefix, Helmet, CORS, validation, response formatting, exception formatting, and a global rate limit.
+- A contract shared with the database, frontend and UX skills (`references/contract.md`), with a script that detects divergences.
+- CSRF protection for cookie auth, and SQLSTATE to `DomainError` translation.
+- PostgreSQL access through `@resonance-components/datahandler`, with an `app_rw` connection role, tenant-scoped transactions and repository/query boundaries.
 - JWT authentication in `httpOnly` cookies and static RBAC by default, with guidance for dynamic RBAC when live revocation is required.
 - Injectable global logging through `LoggerService` and `ConfigService`-based environment access.
 - Domain errors translated centrally by `ExceptionFormatterFilter`; application services never throw `HttpException`.
@@ -19,7 +21,9 @@ Skill for NestJS + PostgreSQL backend projects using tactical Domain-Driven Desi
 - Use `pnpm` for all package management and scripts.
 - Configure the `@` alias to `./src`; avoid deep relative imports.
 - Apply limit-offset pagination by default.
-- Rate-limit every endpoint with `@nestjs/throttler`.
+- Rate-limit every endpoint with a global `ThrottlerGuard`.
+- Never send internal error text in a 5xx response.
+- Finish with `pnpm build` and `pnpm test`.
 - Keep controllers thin: no business logic or raw queries.
 - Keep repositories and domain entities private to their bounded context.
 - Confirm the directory tree with the user before scaffolding files.
@@ -70,7 +74,10 @@ backend-nestjs-developer/
 |-- SKILL.md
 |-- README.md
 |-- CHANGELOG.md
+|-- scripts/
+|   `-- check-contract.mjs
 `-- references/
+    |-- contract.md
     |-- alias-tsconfig.md
     |-- anti-patterns.md
     |-- auth-pattern.md
@@ -95,4 +102,4 @@ Start with [`SKILL.md`](SKILL.md) for the complete workflows. Use [`references/p
 - pnpm
 - NestJS
 - PostgreSQL
-- `resonance-components/datahandler`
+- `@resonance-components/datahandler`

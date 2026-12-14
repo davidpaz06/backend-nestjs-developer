@@ -19,6 +19,7 @@ Confirm this tree with the user before creating anything, and create **only** wh
 			- ExceptionFormatter.filter.ts
 		- guards/
 			- AuthGuard.ts
+			- CsrfGuard.ts
 			- RoleGuard.ts
 		- interceptors/
 			- ResponseFormatter.interceptor.ts
@@ -30,14 +31,17 @@ Confirm this tree with the user before creating anything, and create **only** wh
 			- role.enum.ts
 		- errors/
 			- domain-error.base.ts
+			- database.error.ts
 		- logger/
 			- logger.module.ts
 			- logger.service.ts
 		- scripts/: seeding scripts or any other one-off task.
 		- utils/: general-purpose shared functions.
+			- csrf-token.ts
 		- database/
 			- database.module.ts
 			- database.provider.ts
+			- database.service.ts
 	- contexts/: groups the system's bounded contexts. Can hold any number of
 		modules.
 		- iam/: authentication context (Identity and Access Management). Only
