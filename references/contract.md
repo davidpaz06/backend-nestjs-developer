@@ -1,16 +1,16 @@
-# Contrato común
+# Shared contract
 
-Idéntico en `backend-nestjs-developer`, `sql-architect`, `frontend-react-developer` y `uxperience`. Si cambia, cambia en las cuatro copias; `node scripts/check-contract.mjs` detecta divergencias.
+Identical in `backend-nestjs-developer`, `sql-architect`, `frontend-react-developer` and `uxperience`. If it changes, it changes in all four copies; `node scripts/check-contract.mjs` detects divergences.
 
-- Gestor de paquetes: `pnpm`.
-- Éxito: `{ statusCode, message, data, timestamp }` (sin `success`).
+- Package manager: `pnpm`.
+- Success: `{ statusCode, message, data, timestamp }` (no `success`).
 - Error: `{ statusCode, timestamp, path, method, message: string | string[], error?: string }`.
-- Auth: JWT en cookie `httpOnly`; el front envía `credentials: 'include'`.
+- Auth: JWT in an `httpOnly` cookie; the frontend sends `credentials: 'include'`.
 - CSRF:
-  - Mismo sitio: `SameSite=Lax`, `Secure` y validar `Origin` en mutaciones.
-  - Sitios distintos: `SameSite=None; Secure` y token CSRF firmado, entregado en el cuerpo de una respuesta y enviado en `X-CSRF-Token`.
-- CORS en desarrollo: `http://localhost:5173`. API: puerto 3000.
-- BD: la app conecta con un rol miembro de `app_rw`, nunca con el propietario.
-- Multi-tenant: `set_config('app.tenant_id', $1, true)` en cada transacción.
-- Los SQLSTATE del catálogo de la BD se traducen a `DomainError`.
-- Antes de terminar: compilar y pasar tests; declarar lo no verificado.
+  - Same site: `SameSite=Lax`, `Secure` and validate `Origin` on mutations.
+  - Different sites: `SameSite=None; Secure` and a signed CSRF token, delivered in a response body and sent in `X-CSRF-Token`.
+- CORS in development: `http://localhost:5173`. API: port 3000.
+- Database: the app connects with a role that is a member of `app_rw`, never as the owner.
+- Multi-tenant: `set_config('app.tenant_id', $1, true)` in every transaction.
+- SQLSTATE codes from the database catalog are translated to `DomainError`.
+- Before finishing: compile and pass the tests; state what was not verified.
